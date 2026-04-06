@@ -16,18 +16,29 @@ public class LethalModdedBypass : BaseUnityPlugin
     private ConfigEntry<ModdedState> moddedState = null!;
     public ModdedState ModdedState => moddedState.Value;
 
+    private ConfigEntry<bool> autoApply = null!;
+    public bool AutoApply => autoApply.Value;
+
     private void Awake()
     {
+        const string GENERAL = "General";
         Logger = base.Logger;
         Instance = this;
 
         moddedState = Config.Bind(
-            "General",
+            GENERAL,
             nameof(ModdedState),
             ModdedState.Vanilla,
             "The modded state for your lobbies"
         );
-        moddedState.SettingChanged += ModdedState_SettingChanged;
+        moddedState.SettingChanged += SettingChanged;
+        autoApply = Config.Bind(
+            GENERAL,
+            nameof(AutoApply),
+            true,
+            "Automatically applies changes to existing lobbies"
+        );
+        autoApply.SettingChanged += SettingChanged;
 
         Patch();
 
@@ -43,10 +54,12 @@ public class LethalModdedBypass : BaseUnityPlugin
         }
     }
 
-    private void ModdedState_SettingChanged(object sender, EventArgs args)
+    private void SettingChanged(object sender, EventArgs args)
     {
         try
         {
+            if (!AutoApply)
+                return;
             var lobby = GameNetworkManager.Instance?.currentLobby;
             if (lobby?.Owner.IsMe is not true)
                 return;
