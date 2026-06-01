@@ -11,10 +11,10 @@
     .custom instance void [BepInEx]BepInEx.BepInPlugin::.ctor(string, string, string) = (
         01 00
      // ?? ??
-        01  41
-     // 01:"A"
-        01  41
-     // 01:"A"
+        16  62 61 65 72 31 2E 4D 6F 64 64 65 64 42 79 70 61 73 73 2E 4D 69 6E
+     // 22:"b  a  e  r  1  .  M  o  d  d  e  d  B  y  p  a  s  s  .  M  i  n"
+        12  4C 65 74 68 61 6C 4D 6F 64 64 65 64 42 79 70 61 73 73
+     // 18:"L  e  t  h  a  l  M  o  d  d  e  d  B  y  p  a  s  s"
         03  30 2E 30
      // 03:"0  .  0"
         00 00 )
@@ -22,7 +22,7 @@
 
     .method private instance void Awake () cil managed 
     {
-	ldstr "A"
+	ldstr "baer1.ModdedBypass.Min"
 	newobj instance void ['0Harmony']HarmonyLib.Harmony::.ctor(string)
 	call instance void ['0Harmony']HarmonyLib.Harmony::PatchAll()
 	ret
